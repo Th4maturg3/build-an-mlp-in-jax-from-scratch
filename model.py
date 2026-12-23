@@ -63,8 +63,16 @@ def init_linear_layer(key, in_dim, out_dim, scale=0.1):
     bias = jnp.zeros(out_dim,)
     return {"W": init, "b": bias}
 
-# Step 8 - init_mlp_params (not yet solved)
-# TODO: implement
+# Step 8 - init_mlp_params
+def init_mlp_params(key, layer_sizes, scale=0.1):
+    list1 = []
+    key_list = split_prng_key(key, len(layer_sizes)-1)
+    for i in range(len(layer_sizes)-1):
+        key_layer = key_list[i]
+        in_dim = layer_sizes[i]
+        out_dim = layer_sizes[i+1]
+        list1.append(init_linear_layer(key_layer, in_dim, out_dim, scale))
+    return list1
 
 # Step 9 - linear_forward (not yet solved)
 # TODO: implement
